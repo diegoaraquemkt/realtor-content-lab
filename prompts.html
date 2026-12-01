@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompts — Realtor Content Lab</title>
+<meta name="description" content="Escribe tus datos una sola vez y copia los prompts de cada módulo de la clase, listos para pegar en Claude.">
+<meta property="og:title" content="Tus prompts de Realtor Content Lab">
+<meta property="og:description" content="Los prompts de la clase, completados con tus datos. Copia y pega en Claude.">
+<meta property="og:image" content="assets/icon.png">
+<meta name="theme-color" content="#03040B">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#03040B; --navy:#050A35; --deep:#060A24; --blue:#1446FF; --blue2:#3D6BFF; --sky:#8FB0FF;
+  --text:#FFFFFF; --muted:#A9B2D9; --soft:#DCE4FF; --amber:#FFB547;
+  --glass:rgba(255,255,255,.05); --line:rgba(255,255,255,.12); --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 24px}
+.grad-text{background:linear-gradient(120deg,#9DB8FF,#3D6BFF 55%,#8FB0FF);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:15px;color:#E6EAFF;backdrop-filter:blur(10px)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#4D7BFF;box-shadow:0 0 10px #4D7BFF;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 2px #4D7BFF;opacity:.6}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(3,4,11,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo img{height:52px;width:auto;display:block}
+.links{display:flex;gap:36px;font-size:15px}
+.links a{opacity:.62;transition:opacity .2s}
+.links a:hover,.links a.active{opacity:1}
+.links a.active{position:relative}
+.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:2px;background:var(--blue2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:8px 8px 8px 22px;border-radius:999px;background:linear-gradient(135deg,#3A6BFF,#1235E0);border:1px solid rgba(143,168,255,.6);font-weight:500;font-size:15px;color:#fff;box-shadow:0 10px 30px -6px rgba(42,85,255,.55);transition:transform .3s var(--ease);white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn i{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#02030A 0%,#050A35 55%,#0B22B0 100%);padding:84px 0 72px}
+.rays{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none}
+.ray{flex:1;transform-origin:bottom;border-left:1px solid rgba(175,195,255,.07);background:linear-gradient(180deg,rgba(26,60,255,0),rgba(28,63,232,var(--a1)) 70%,rgba(92,130,255,var(--a2)));transform:scaleY(0);animation:rayUp 1.4s var(--ease) forwards;animation-delay:var(--d)}
+@keyframes rayUp{to{transform:scaleY(1)}}
+.hero .glow{position:absolute;left:12%;top:-200px;width:700px;height:520px;border-radius:50%;background:#1E46FF;filter:blur(170px);opacity:.45}
+.hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(38px,5vw,66px);font-weight:600;line-height:1.04;letter-spacing:-.035em;margin:22px 0 16px}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:56ch}
+.steps{display:grid;gap:12px}
+.step{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px)}
+.step b{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:600;font-size:18px;background:linear-gradient(135deg,#3D6BFF,#1235E0);box-shadow:0 8px 20px -6px rgba(42,85,255,.7)}
+.step span{font-size:16px}
+.step small{display:block;color:var(--muted);font-size:13.5px}
+
+/* layout */
+.main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;padding-top:48px;padding-bottom:96px}
+
+/* data panel */
+.form{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding:24px;border-radius:28px;background:linear-gradient(180deg,rgba(20,70,255,.10),rgba(255,255,255,.03));border:1px solid rgba(124,155,255,.25);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);scrollbar-width:thin;scrollbar-color:rgba(124,155,255,.4) transparent}
+.form h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.form .hint{margin:4px 0 16px;font-size:14px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:13.5px;color:var(--soft);font-weight:500}
+.bar{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#3D6BFF,#7CC4FF);box-shadow:0 0 12px rgba(61,107,255,.8);transition:width .4s var(--ease)}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:14px;font-weight:500;margin-bottom:6px;color:var(--soft)}
+.f input,.f select,.f textarea{width:100%;font-size:16px;color:#fff;background:rgba(3,4,11,.55);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:11px 14px;transition:border-color .2s,box-shadow .2s}
+.f textarea{min-height:70px;resize:vertical;line-height:1.45}
+.f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%238FB0FF' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.f select option{background:#050A35}
+.f input::placeholder,.f textarea::placeholder{color:rgba(169,178,217,.55)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 0 4px rgba(61,107,255,.18)}
+.f small{display:block;font-size:12.5px;color:var(--muted);margin-top:5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.ghost{flex:1;min-height:44px;border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:500;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);cursor:pointer;transition:border-color .2s,background .2s}
+.ghost:hover{border-color:var(--sky);background:rgba(255,255,255,.08)}
+.ghost.blue{background:rgba(20,70,255,.22);border-color:rgba(124,155,255,.5)}
+
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:6px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);width:max-content;max-width:100%;margin-bottom:20px}
+.tabs button{border:0;cursor:pointer;border-radius:999px;padding:10px 18px;min-height:44px;font-size:15px;font-weight:500;color:var(--soft);background:transparent;transition:background .25s,color .25s}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected=true]{color:#fff;background:linear-gradient(135deg,#3A6BFF,#1235E0);box-shadow:0 8px 20px -8px rgba(42,85,255,.8)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--muted);margin-bottom:22px}
+
+/* module */
+.mod{display:none}
+.mod.on{display:block;animation:in .5s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mh{display:flex;gap:22px;align-items:flex-start;padding:28px;border-radius:28px;margin-bottom:20px;background:linear-gradient(135deg,#2F5BFF,#0A1FB8);border:1px solid rgba(124,155,255,.5);box-shadow:0 24px 50px -16px rgba(20,70,255,.45);position:relative;overflow:hidden}
+.mh::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.25)}
+.mh .num{font-size:60px;font-weight:300;letter-spacing:-.06em;line-height:.9}
+.mh h2{font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.025em}
+.mh p{margin-top:6px;color:var(--soft);max-width:70ch}
+.tag{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#0A0F2C;background:#fff;border-radius:999px;padding:4px 12px}
+.card{padding:22px;border-radius:24px;background:var(--glass);border:1px solid var(--line);margin-bottom:16px;transition:border-color .3s,transform .3s var(--ease)}
+.card:hover{border-color:rgba(124,155,255,.45)}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.ch h3{font-size:19px;font-weight:600;letter-spacing:-.015em}
+.ch .n{display:inline-block;margin-right:8px;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--sky);background:rgba(61,107,255,.16);border:1px solid rgba(124,155,255,.35);border-radius:999px;padding:3px 10px;vertical-align:3px}
+.ch .use{margin-top:6px;font-size:14px;color:var(--muted)}
+.copy{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(143,168,255,.6);background:linear-gradient(135deg,#3A6BFF,#1235E0);color:#fff;font-size:14.5px;font-weight:500;cursor:pointer;box-shadow:0 8px 22px -8px rgba(42,85,255,.8);transition:transform .25s var(--ease),background .25s}
+.copy:hover{transform:translateY(-2px)}
+.copy.done{background:#1FAE6B;border-color:#1FAE6B;box-shadow:0 8px 22px -8px rgba(31,174,107,.8)}
+pre{margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 'Outfit',sans-serif;color:#E4EAFF;background:rgba(3,4,11,.6);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:18px}
+mark{border-radius:6px;padding:1px 6px;font-weight:500}
+mark.v{background:rgba(61,107,255,.32);color:#fff}
+mark.e{background:rgba(255,181,71,.18);color:var(--amber)}
+mark.p{background:rgba(255,255,255,.09);color:var(--muted)}
+
+/* footer cta */
+.endcta{margin-top:28px;padding:28px;border-radius:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.endcta h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.endcta p{color:var(--muted);font-size:15px}
+footer{border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:32px;padding-bottom:32px;font-size:14px;color:#8E97C2}
+footer img{height:46px}
+
+@media (max-width:1000px){
+  .hero-in{grid-template-columns:1fr}
+  .main{grid-template-columns:1fr}
+  .form{position:static;max-height:none}
+}
+@media (max-width:760px){
+  .links{display:none}
+  .nav .wrap{height:68px}
+  .logo img{height:44px}
+  .btn{padding:6px 6px 6px 16px;font-size:14px}
+  .hero{padding:56px 0 48px}
+  .hero p.lead{font-size:17px}
+  .mh{padding:22px;gap:16px}
+  .mh .num{font-size:44px}
+  .card{padding:18px}
+  pre{padding:14px;font-size:14.5px}
+  .tabs{width:100%;border-radius:22px}
+  .tabs button{flex:1 1 calc(50% - 8px)}
+  .ch .copy{width:100%;justify-content:center}
+  footer .wrap{flex-direction:column;text-align:center}
+}
+
+/* bloqueo */
+[hidden]{display:none!important}
+.lock{position:relative;overflow:hidden;padding:32px;border-radius:32px;background:radial-gradient(120% 90% at 100% 0%,rgba(47,91,255,.35),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(124,155,255,.35);box-shadow:0 30px 70px -30px rgba(20,70,255,.5);animation:in .5s var(--ease)}
+.lock::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:1.5px dashed rgba(143,176,255,.3);animation:spin 50s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lock-top{display:flex;gap:22px;align-items:flex-start;position:relative;z-index:1}
+.lock-ico{flex:none;width:84px;height:84px;border-radius:26px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);box-shadow:0 14px 34px -10px rgba(42,85,255,.8),inset 0 1px 0 rgba(255,255,255,.25);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.lock-tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FFD08A}
+.lock-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#FFB547;box-shadow:0 0 10px #FFB547;animation:pulse 1.6s infinite}
+.lock h2{font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:8px 0 8px}
+.lock p{color:var(--muted)}
+.lock p b{color:#fff;font-weight:500}
+.cd{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 24px}
+.cdb{padding:18px 8px 14px;border-radius:22px;text-align:center;background:linear-gradient(180deg,rgba(20,70,255,.3),rgba(3,4,11,.4));border:1px solid rgba(124,155,255,.35)}
+.cdb b{display:block;font-size:clamp(36px,5vw,58px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.cdb span{display:block;margin-top:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
+.lock-note{position:relative;z-index:1;padding:14px 18px;border-radius:16px;background:rgba(3,4,11,.45);border:1px solid rgba(255,255,255,.08);margin-top:20px}
+.lock-list{position:relative;z-index:1;display:grid;gap:10px;margin-top:18px}
+.lrow{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.lrow>div{flex:1}
+.lrow b{display:block;font-weight:500}
+.lrow small{color:var(--muted);font-size:13px}
+.lnum{font-size:28px;font-weight:300;letter-spacing:-.05em;color:var(--sky);width:44px}
+@media (max-width:760px){.lock{padding:22px}.lock-top{flex-direction:column}.lock-ico{width:68px;height:68px}.cd{gap:8px}.cdb{padding:14px 4px 10px;border-radius:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ray{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo"><img src="assets/logo.png" alt="Realtor Content Lab"></a>
+    <nav class="links">
+      <a href="index.html">La clase</a>
+      <a href="index.html#modulos">Módulos</a>
+      <a href="prompts.html" class="active">Prompts</a>
+    </nav>
+    <a href="index.html#inscripcion" class="btn">Reservar mi lugar <i><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#1446FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="rays" id="rays"></div>
+  <div class="glow"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="pill">Material de la clase · 15 de enero</span>
+      <h1>Tus prompts de <span class="grad-text">Realtor Content Lab</span></h1>
+      <p class="lead">Escribe tus datos una sola vez. Todos los prompts se completan solos con tu información: los copias y los pegas en Claude.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><span>Llena tus datos<small>Se guardan solo en tu navegador</small></span></div>
+      <div class="step"><b>2</b><span>Elige el módulo<small>Del 1 al 4, en el orden de la clase</small></span></div>
+      <div class="step"><b>3</b><span>Copia y pega en Claude<small>Un clic en “Copiar prompt”</small></span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap main">
+  <form class="form" id="form" autocomplete="off">
+    <h2>Tus datos</h2>
+    <p class="hint">Escribe como hablas, no hace falta que quede perfecto.</p>
+    <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 de 12</span></div>
+    <div class="f"><label for="nombre">Tu nombre</label><input id="nombre" placeholder="Ej.: Diego Araque"></div>
+    <div class="f"><label for="ciudad">Ciudad</label><input id="ciudad" placeholder="Ej.: Quito"></div>
+    <div class="f"><label for="zona">Zona o sectores donde trabajas</label><input id="zona" placeholder="Ej.: Cumbayá, Tumbaco y Puembo"></div>
+    <div class="f"><label for="tipo">Tipo de propiedad</label><input id="tipo" placeholder="Ej.: casas familiares y terrenos"></div>
+    <div class="f"><label for="experiencia">Tiempo en el negocio</label><input id="experiencia" placeholder="Ej.: 3 años"></div>
+    <div class="f"><label for="cliente">Tu cliente ideal</label><textarea id="cliente" placeholder="Ej.: familias jóvenes de Quito que quieren salir de un departamento a una casa con jardín"></textarea></div>
+    <div class="f"><label for="dolor">Lo que más le preocupa o desea</label><textarea id="dolor" placeholder="Ej.: pagar de más, la seguridad del sector y los trámites"></textarea></div>
+    <div class="f"><label for="diferencial">Lo que te diferencia</label><textarea id="diferencial" placeholder="Ej.: vivo en la zona y conozco cada urbanización"></textarea></div>
+    <div class="f"><label for="tono">Tu tono de voz</label><select id="tono"><option value="">Elige uno</option><option>cercano y directo</option><option>experto y profesional</option><option>premium y elegante</option><option>divertido y relajado</option></select></div>
+    <div class="f"><label for="red">Red principal</label><select id="red"><option value="">Elige una</option><option>Instagram</option><option>TikTok</option><option>Instagram y TikTok</option><option>Facebook</option></select></div>
+    <div class="f"><label for="colores">Colores de tu marca</label><input id="colores" placeholder="Ej.: azul marino y dorado"><small>Se usa en el módulo 3, para Canva.</small></div>
+    <div class="f"><label for="tema">Tema del video o carrusel de hoy</label><input id="tema" placeholder="Ej.: 3 errores al comprar casa en Cumbayá"><small>Sácalo del prompt de 5 ideas (módulo 2).</small></div>
+    <div class="row"><button type="button" class="ghost blue" id="ej">Ver ejemplo</button><button type="button" class="ghost" id="clr">Borrar todo</button></div>
+  </form>
+
+  <section aria-label="Prompts por módulo">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="legend" id="legend"><span><mark class="v">azul</mark> tus datos</span><span><mark class="e">naranja</mark> falta llenar</span><span><mark class="p">gris</mark> lo pegas tú en Claude</span></div>
+    <div id="mods"></div>
+    <div class="endcta">
+      <div><h3>¿Aún no tienes tu lugar?</h3><p>La clase es el 15 de enero, totalmente en vivo.</p></div>
+      <a href="index.html#inscripcion" class="btn">Inscribirme <i><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#1446FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="Realtor Content Lab">
+    <span>© <span id="year">2026</span> Realtor Content Lab. Todos los derechos reservados.</span>
+    <a href="index.html" style="color:rgba(255,255,255,.75)">Volver a la clase</a>
+  </div>
+</footer>
+
+<script>
+{
+// rayos del encabezado
+const rays=document.getElementById('rays'),n=innerWidth<700?14:30;
+for(let i=0;i<n;i++){const d=Math.abs(i-(n-1)/2)/((n-1)/2);const r=document.createElement('span');r.className='ray';
+r.style.height=(30+40*d+((i*37)%10))+'%';r.style.setProperty('--a1',(.12+.2*d).toFixed(2));r.style.setProperty('--a2',(.25+.35*d).toFixed(2));r.style.setProperty('--d',(.1+Math.abs(i-(n-1)/2)*.03)+'s');rays.appendChild(r);}
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const F=['nombre','ciudad','zona','tipo','experiencia','cliente','dolor','diferencial','tono','red','colores','tema'];
+const LBL={nombre:'tu nombre',ciudad:'tu ciudad',zona:'tu zona',tipo:'tipo de propiedad',experiencia:'tiempo en el negocio',cliente:'tu cliente ideal',dolor:'lo que le preocupa',diferencial:'lo que te diferencia',tono:'tu tono',red:'tu red',colores:'tus colores',tema:'tema de hoy'};
+const EX={nombre:'Diego Araque',ciudad:'Quito',zona:'Cumbayá, Tumbaco y Puembo',tipo:'casas familiares y terrenos',experiencia:'3 años',cliente:'familias jóvenes de Quito que quieren salir de un departamento a una casa con jardín',dolor:'pagar de más, la seguridad del sector y los trámites',diferencial:'vivo en la zona y conozco cada urbanización',tono:'cercano y directo',red:'Instagram',colores:'azul marino y dorado',tema:'3 errores al comprar casa en Cumbayá'};
+// Ventanas abiertas (hora de Ecuador = UTC-5); deben coincidir con .github/workflows/publicar.yml
+const OPEN=[
+  [Date.parse('2026-12-08T15:00:00Z'), Date.parse('2026-12-08T22:00:00Z')], // 8 dic, 10:00 a 17:00
+  [Date.parse('2027-01-15T05:00:00Z'), Infinity]                            // 15 ene, 00:00 en adelante
+];
+let MODS=null;
+const $=id=>document.getElementById(id);
+let cur='m1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=(k,v)=>{v=v.replace(/\s+/g,' ').trim().replace(/[.,;]+$/,'');if(!v)return '';if(k==='nombre'||k==='ciudad')v=v.replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());return v};
+const data=()=>{const d={};F.forEach(k=>d[k]=clean(k,$(k).value));return d};
+const fill=(x,d,html)=>{
+  let out=html?esc(x):x;
+  out=out.replace(/\[\[(.+?)\]\]/g,(m,t)=>html?`<mark class="p">[${t}]</mark>`:`[${t}]`);
+  return out.replace(/\{(\w+)\}/g,(m,k)=>d[k]?(html?`<mark class="v">${esc(d[k])}</mark>`:d[k]):(html?`<mark class="e">[${LBL[k]}]</mark>`:`[${LBL[k]}]`));
+};
+const ICON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3" stroke="#fff" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="#fff" stroke-width="2"/></svg>';
+const LOCKMODS=[['Módulo 1','Nicho y cliente',3],['Módulo 2','Guiones',7],['Módulo 3','Carrusel con Claude + Canva',3],['Módulo 4','Grabar y editar en CapCut',2]];
+
+function state(now=Date.now()){
+  for(const [a,b] of OPEN) if(now>=a&&now<b) return {open:true,until:b};
+  const nx=OPEN.find(([a])=>a>now); return {open:false,next:nx?nx[0]:null};
+}
+const fmt=t=>new Date(t).toLocaleString('es-EC',{timeZone:'America/Guayaquil',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(){
+  try{
+    const [k,d]=await Promise.all([
+      fetch('llave.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null),
+      fetch('datos/prompts.enc.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())
+    ]);
+    if(!k||!k.k) return false;
+    const key=await crypto.subtle.importKey('raw',b64(k.k),'AES-GCM',false,['decrypt']);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},key,b64(d.ct));
+    MODS=JSON.parse(new TextDecoder().decode(pt)); return true;
+  }catch(e){return false}
+}
+
+function lockView(st){
+  const wait=st.open; // ya es la hora pero la llave aún no se publica
+  const final=!st.open&&st.next&&st.next>=OPEN[OPEN.length-1][0];
+  const title=wait?'Abriendo los prompts…':(final?'Los prompts se abren el 15 de enero':'Los prompts están bloqueados por ahora');
+  const sub=wait?'Ya es la hora: estamos publicando la llave. Esto tarda unos minutos, la página se actualiza sola.'
+    :(st.next?`Se desbloquean el <b>${esc(fmt(st.next))}</b> (hora de Ecuador).`:'');
+  return `<div class="lock">
+    <div class="lock-top">
+      <div class="lock-ico"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="4" y="10.5" width="16" height="11" rx="3.2" fill="url(#lg)"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.7" fill="#fff"/><path d="M12 16.5v2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><defs><linearGradient id="lg" x1="4" y1="10" x2="20" y2="22"><stop stop-color="#8FB0FF"/><stop offset="1" stop-color="#1446FF"/></linearGradient></defs></svg></div>
+      <div><span class="lock-tag">${wait?'Desbloqueando':'Área bloqueada'}</span><h2>${title}</h2><p>${sub}</p></div>
+    </div>
+    ${wait||!st.next?'':`<div class="cd" id="cd" aria-live="polite">${['Días','Horas','Min','Seg'].map(l=>`<div class="cdb"><b>00</b><span>${l}</span></div>`).join('')}</div>`}
+    <p class="lock-note">Mientras tanto, llena <b>tus datos</b> a la izquierda: quedan guardados en tu navegador y, cuando se abra, los 15 prompts se completan solos con tu información.</p>
+    <div class="lock-list">${LOCKMODS.map(([a,b,n],i)=>`<div class="lrow"><span class="lnum">0${i+1}</span><div><b>${a} · ${b}</b><small>${n} prompts</small></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="#8FB0FF" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#8FB0FF" stroke-width="2"/></svg></div>`).join('')}</div>
+  </div>`;
+}
+
+function render(){
+  const d=data();
+  const n=F.filter(k=>d[k]).length;
+  $('pbar').style.width=(n/F.length*100)+'%';$('ptxt').textContent=n+' de '+F.length;
+  const st=state();
+  const isOpen=st.open&&MODS;
+  $('tabs').hidden=!isOpen;$('legend').hidden=!isOpen;
+  if(!isOpen){$('mods').innerHTML=lockView(st);tick();return}
+  $('tabs').innerHTML=MODS.map(m=>`<button type="button" role="tab" aria-selected="${m.id===cur}" data-m="${m.id}">${esc(m.t.split(' · ')[0])}</button>`).join('');
+  let c=0;
+  $('mods').innerHTML=MODS.map((m,mi)=>`<div class="mod ${m.id===cur?'on':''}" id="${m.id}"><div class="mh"><span class="num">0${mi+1}</span><div><h2>${esc(m.t.split(' · ')[1])}</h2><p>${esc(m.d)}</p><span class="tag">Práctica · ${m.p.length} prompts</span></div></div>${m.p.map((p,pi)=>{c++;return `<article class="card"><div class="ch"><div><h3><span class="n">Prompt ${c}</span>${esc(p.h)}</h3><p class="use">${esc(p.u)}</p></div><button type="button" class="copy" data-i="${m.id}|${pi}">${ICON}<span>Copiar prompt</span></button></div><pre>${fill(p.x,d,true)}</pre></article>`}).join('')}</div>`).join('');
+}
+
+function tick(){
+  const el=$('cd');if(!el)return;const st=state();if(!st.next)return;
+  let s=Math.max(0,Math.floor((st.next-Date.now())/1000));
+  const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+  el.querySelectorAll('b').forEach((b,i)=>b.textContent=String(v[i]).padStart(2,'0'));
+}
+// cada segundo: contador; al cambiar de ventana, bloquea o intenta abrir
+let wasOpen=state().open, lastTry=0;
+setInterval(async()=>{
+  const st=state();
+  if(st.open!==wasOpen){wasOpen=st.open;if(!st.open)MODS=null;render()}
+  if(st.open&&!MODS&&Date.now()-lastTry>45000){lastTry=Date.now();if(await unlock())render()}
+  tick();
+},1000);
+
+function save(){try{localStorage.setItem('rcl-prompts',JSON.stringify(Object.fromEntries(F.map(k=>[k,$(k).value]))))}catch(e){}}
+function load(o){F.forEach(k=>{$(k).value=o[k]||''});render();save()}
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+    try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}
+  }
+  const s=btn.querySelector('span');s.textContent=ok?'¡Copiado!':'Selecciona y copia';btn.classList.toggle('done',ok);
+  setTimeout(()=>{s.textContent='Copiar prompt';btn.classList.remove('done')},1800);
+}
+$('form').addEventListener('input',()=>{render();save()});
+$('form').addEventListener('submit',e=>e.preventDefault());
+F.forEach(k=>$(k).addEventListener('blur',()=>{const v=clean(k,$(k).value);if(v!==$(k).value.trim()){$(k).value=v;render();save()}}));
+$('ej').onclick=()=>load(EX);
+$('clr').onclick=()=>{if(confirm('¿Borrar todos tus datos?'))load({})};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-m]');if(t){cur=t.dataset.m;render();try{history.replaceState(null,'','#'+cur)}catch(x){}return}
+  const b=e.target.closest('.copy');if(b&&MODS){const [mid,i]=b.dataset.i.split('|');const p=MODS.find(m=>m.id===mid).p[+i];copyText(fill(p.x,data(),false),b)}
+});
+const h=location.hash.slice(1);if(/^m[1-4]$/.test(h))cur=h;
+let saved={};try{saved=JSON.parse(localStorage.getItem('rcl-prompts')||'{}')||{}}catch(e){}
+F.forEach(k=>{if(saved[k])$(k).value=saved[k]});
+render();
+if(state().open){lastTry=Date.now();unlock().then(ok=>{if(ok)render()})}
+}
+
+</script>
+</body>
+</html>

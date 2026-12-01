@@ -1,0 +1,68 @@
+# Publica la web en GitHub Pages y abre/cierra los prompts por horario.
+# Horario (Ecuador = UTC-5):
+#   hasta el 8 dic 10:00  -> bloqueado
+#   8 dic 10:00 - 17:00   -> abierto
+#   8 dic 17:00 - 15 ene  -> bloqueado (con contador)
+#   desde 15 ene 00:00    -> abierto
+# La llave vive en el secreto PROMPTS_KEY y solo se publica (llave.json) en los horarios abiertos.
+name: Publicar web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 15 8 12 *'    # 8 dic 10:00 -> abrir
+    - cron: '6 15 8 12 *'
+    - cron: '0 22 8 12 *'    # 8 dic 17:00 -> cerrar
+    - cron: '6 22 8 12 *'
+    - cron: '0 5 15 1 *'     # 15 ene 00:00 -> abrir
+    - cron: '8 5 15 1 *'
+    - cron: '23 * * * *'     # respaldo cada hora
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Armar el sitio y decidir si se abren los prompts
+        env:
+          PROMPTS_KEY: ${{ secrets.PROMPTS_KEY }}
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '.gitignore' --exclude '_site' ./ _site/
+          now=$(date -u +%s)
+          o1=$(date -u -d '2026-12-08T15:00:00Z' +%s)
+          c1=$(date -u -d '2026-12-08T22:00:00Z' +%s)
+          o2=$(date -u -d '2027-01-15T05:00:00Z' +%s)
+          if { [ "$now" -ge "$o1" ] && [ "$now" -lt "$c1" ]; } || [ "$now" -ge "$o2" ]; then
+            if [ -n "$PROMPTS_KEY" ]; then
+              printf '{"k":"%s"}' "$PROMPTS_KEY" > _site/llave.json
+              echo "Prompts ABIERTOS"
+            else
+              echo "::warning::Falta el secreto PROMPTS_KEY"
+            fi
+          else
+            rm -f _site/llave.json
+            echo "Prompts BLOQUEADOS"
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
